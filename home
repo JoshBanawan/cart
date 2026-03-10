@@ -1,0 +1,184 @@
+import 'package:flutter/material.dart';
+import 'cart.dart'; // Ensure cart.dart exists with the ScreenTwo class
+
+class MenuPage extends StatefulWidget {
+  const MenuPage({super.key});
+
+  @override
+  State<MenuPage> createState() => _MenuPageState();
+}
+
+class _MenuPageState extends State<MenuPage> {
+  // Quantities
+  int burgerQty = 0;
+  int friesQty = 0;
+  int tacoQty = 0;
+  int sodaQty = 0;
+
+  // Live totals
+  double subtotal = 0.0;
+  double tax = 0.0;
+  double total = 0.0;
+
+  // Method to update totals live
+  void calculateTotals() {
+    setState(() {
+      subtotal =
+          (burgerQty * 120.0) +
+          (friesQty * 60.0) +
+          (tacoQty * 85.0) +
+          (sodaQty * 45.0);
+      tax = subtotal * 0.12;
+      total = subtotal + tax;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Food Menu')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
+            // --- BURGER CONTAINER ---
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Burger - ₱120'),
+                  SizedBox(
+                    width: 60,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      onChanged: (value) {
+                        burgerQty = int.tryParse(value) ?? 0;
+                        calculateTotals();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // --- FRIES CONTAINER ---
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Fries - ₱60'),
+                  SizedBox(
+                    width: 60,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      onChanged: (value) {
+                        friesQty = int.tryParse(value) ?? 0;
+                        calculateTotals();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // --- TACO CONTAINER ---
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Taco - ₱85'),
+                  SizedBox(
+                    width: 60,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      onChanged: (value) {
+                        tacoQty = int.tryParse(value) ?? 0;
+                        calculateTotals();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // --- SODA CONTAINER ---
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Soda - ₱45'),
+                  SizedBox(
+                    width: 60,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      onChanged: (value) {
+                        sodaQty = int.tryParse(value) ?? 0;
+                        calculateTotals();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Live Totals Display
+            Text('Subtotal: ₱${subtotal.toStringAsFixed(2)}'),
+            Text('Tax (12%): ₱${tax.toStringAsFixed(2)}'),
+            Text(
+              'Total: ₱${total.toStringAsFixed(2)}',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ScreenTwo(
+                      bQty: burgerQty,
+                      fQty: friesQty,
+                      tQty: tacoQty,
+                      sQty: sodaQty,
+                      bTotal: burgerQty * 120.0,
+                      fTotal: friesQty * 60.0,
+                      tTotal: tacoQty * 85.0,
+                      sTotal: sodaQty * 45.0,
+                      sub: subtotal,
+                      taxVal: tax,
+                      grandTotal: total,
+                    ),
+                  ),
+                );
+              },
+              child: const Text('Place Order'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
